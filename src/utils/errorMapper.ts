@@ -142,6 +142,8 @@ export class ApiError extends Error {
   constructor(
     public friendlyError: FriendlyError,
     public status: number,
+    /** 원본 응답(개발자 정보용, 키 없음) */
+    public raw?: unknown,
   ) {
     super(friendlyError.title);
   }
