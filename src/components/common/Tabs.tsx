@@ -36,7 +36,7 @@ export function Tabs({ items, value, onChange, children, label }: { items: TabIt
             aria-selected={t.id === value}
             aria-controls={`${base}-panel`}
             tabIndex={t.id === value ? 0 : -1}
-            className={`whitespace-nowrap rounded-t-lg border-b-2 px-4 py-3 font-semibold ${t.id === value ? 'border-gold-ink bg-card text-ink' : 'border-transparent text-muted hover:text-ink'}`}
+            className={`-mb-px whitespace-nowrap border-b-2 px-4 py-3 text-[0.95rem] font-semibold transition-colors ${t.id === value ? 'border-ink text-ink' : 'border-transparent text-muted hover:border-line hover:text-ink'}`}
             onClick={() => onChange(t.id)}
           >
             {t.label}

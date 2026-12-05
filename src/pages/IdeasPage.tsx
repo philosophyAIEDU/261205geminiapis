@@ -11,7 +11,7 @@ const LAB_ORDER: LabId[] = ['genie', 'live', 'translate', 'decision'];
 function IdeaCard({ idea }: { idea: EducationIdea }) {
   const lab = LABS[idea.lab];
   return (
-    <article className={`card flex flex-col border-t-4 ${lab.color.border} p-5`} aria-labelledby={`idea-${idea.id}`}>
+    <article className={`card lab-marker flex flex-col ${lab.color.marker} p-5`} aria-labelledby={`idea-${idea.id}`}>
       <p className="flex flex-wrap items-center gap-2 text-sm">
         <span className={`chip ${lab.color.bg} ${lab.color.text}`}>{lab.apiName}</span>
         <span className="text-muted">{idea.major}</span>

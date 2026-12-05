@@ -7,10 +7,10 @@ export function Card({ children, className = '', as: As = 'div' }: { children: R
 
 export function PageHeader({ eyebrow, title, description, children }: { eyebrow?: string; title: string; description?: ReactNode; children?: ReactNode }) {
   return (
-    <header className="mb-8">
-      {eyebrow && <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-gold-ink">{eyebrow}</p>}
-      <h1 className="text-3xl sm:text-4xl">{title}</h1>
-      {description && <div className="mt-3 max-w-3xl text-lg text-muted">{description}</div>}
+    <header className="mb-10 border-b border-line pb-8">
+      {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
+      <h1 className="text-3xl sm:text-[2.5rem] sm:leading-[1.2]">{title}</h1>
+      {description && <div className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{description}</div>}
       {children}
     </header>
   );
@@ -18,10 +18,10 @@ export function PageHeader({ eyebrow, title, description, children }: { eyebrow?
 
 type Tone = 'info' | 'warn' | 'danger' | 'ok';
 const toneStyle: Record<Tone, string> = {
-  info: 'border-live/40 bg-live-soft text-live-ink',
-  warn: 'border-gold/60 bg-gold-soft text-gold-ink',
-  danger: 'border-danger/40 bg-danger-soft text-danger',
-  ok: 'border-ok/40 bg-ok-soft text-ok',
+  info: 'border-line border-l-live bg-card text-ink [&_svg]:text-live-ink',
+  warn: 'border-line border-l-gold bg-card text-ink [&_svg]:text-gold-ink',
+  danger: 'border-danger/30 border-l-danger bg-danger-soft text-ink [&_svg]:text-danger',
+  ok: 'border-line border-l-ok bg-card text-ink [&_svg]:text-ok',
 };
 const toneIcon: Record<Tone, ReactNode> = {
   info: <Info aria-hidden className="mt-0.5 h-5 w-5 shrink-0" />,
@@ -32,7 +32,7 @@ const toneIcon: Record<Tone, ReactNode> = {
 
 export function Notice({ tone = 'info', title, children, className = '' }: { tone?: Tone; title?: string; children?: ReactNode; className?: string }) {
   return (
-    <div className={`flex gap-3 rounded-xl border p-4 ${toneStyle[tone]} ${className}`} role={tone === 'danger' ? 'alert' : undefined}>
+    <div className={`flex gap-3 rounded-lg border border-l-[3px] p-4 shadow-soft ${toneStyle[tone]} ${className}`} role={tone === 'danger' ? 'alert' : undefined}>
       {toneIcon[tone]}
       <div className="min-w-0 text-[0.95rem] leading-relaxed">
         {title && <p className="font-bold">{title}</p>}
@@ -63,6 +63,22 @@ export function Field({ id, label, hint, children }: { id: string; label: string
           {hint}
         </p>
       )}
+    </div>
+  );
+}
+
+/** 페이지 안 섹션 머리말 — 작은 라벨 + 제목 + 설명 */
+export function SectionHeader({ id, eyebrow, title, description, aside }: { id: string; eyebrow?: string; title: string; description?: ReactNode; aside?: ReactNode }) {
+  return (
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div className="max-w-3xl">
+        {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
+        <h2 id={id} className="section-title">
+          {title}
+        </h2>
+        {description && <p className="mt-2 text-muted">{description}</p>}
+      </div>
+      {aside}
     </div>
   );
 }

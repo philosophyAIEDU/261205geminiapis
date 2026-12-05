@@ -41,7 +41,7 @@ export function Term({ children, explain }: { children: ReactNode; explain: stri
         <span
           role="tooltip"
           id={id}
-          className="absolute left-0 top-full z-50 mt-2 block w-64 max-w-[80vw] rounded-xl bg-ink p-3 text-sm font-normal leading-relaxed text-card shadow-lift"
+          className="absolute left-0 top-full z-50 mt-2 block w-64 max-w-[80vw] rounded-lg bg-ink p-3 text-sm font-normal leading-relaxed text-card shadow-lift"
         >
           {explain}
         </span>

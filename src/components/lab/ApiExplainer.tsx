@@ -30,7 +30,7 @@ export function ApiExplainer({ lab, headingLevel = 2 }: { lab: LabId; headingLev
           {meta.apiName}, 처음이신가요?
         </H>
         <p className="mt-3 text-lg font-semibold">{e.oneLiner}</p>
-        <p className={`mt-3 rounded-xl border-l-4 ${meta.color.border} ${meta.color.bg} p-4`}>
+        <p className={`mt-3 rounded-lg border-l-[3px] ${meta.color.border} ${meta.color.bg} p-4`}>
           <span className="font-semibold">쉽게 비유하면 · </span>
           {e.analogy}
         </p>

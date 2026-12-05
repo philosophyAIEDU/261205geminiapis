@@ -137,7 +137,7 @@ const SECTIONS: GuideSection[] = [
         <p>기능을 아는 것과 수업에 쓰는 것은 다릅니다. 각 API가 수업에 더해 주는 교육적 가치, 연결되는 학습 이론, 수업 단계(도입·전개·정리·평가)별 활용법, 수업 모형, 흔한 함정과 대응을 정리했습니다.</p>
         <ul className="grid gap-3 md:grid-cols-2">
           {ORDER.map((l) => (
-            <li key={l} className={`card border-l-4 ${LABS[l].color.border} p-4`}>
+            <li key={l} className={`card lab-marker ${LABS[l].color.marker} p-4`}>
               <p className={`font-bold ${LABS[l].color.text}`}>{LABS[l].apiName}</p>
               <p className="mt-1">{PEDAGOGY[l].headline}</p>
             </li>
@@ -257,7 +257,7 @@ const SECTIONS: GuideSection[] = [
     body: (
       <dl className="grid gap-3 md:grid-cols-2">
         {GLOSSARY.map((g) => (
-          <div key={g.term} className="rounded-xl bg-bg p-4">
+          <div key={g.term} className="rounded-lg bg-bg p-4">
             <dt className="font-bold">{g.term}</dt>
             <dd className="mt-1">{g.meaning}</dd>
           </div>

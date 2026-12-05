@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, KeyRound, Menu, Type, X } from 'lucide-react';
+import { ChevronDown, Menu, Type, X } from 'lucide-react';
 import { BrandCharacter } from '../common/BrandCharacter';
 import { LAB_LIST } from '../../data/labs';
 import { useApiKey } from '../../contexts/ApiKeyContext';
@@ -14,7 +14,11 @@ const MAIN_LINKS = [
 ];
 
 const navCls = ({ isActive }: { isActive: boolean }) =>
-  `whitespace-nowrap rounded-lg px-3 py-2 font-medium no-underline hover:bg-line/50 ${isActive ? 'text-ink underline decoration-gold decoration-2' : 'text-ink'}`;
+  `relative whitespace-nowrap rounded-md px-3 py-2 text-[0.95rem] font-medium no-underline transition-colors hover:bg-bg hover:text-ink ${
+    isActive ? 'text-ink after:absolute after:inset-x-3 after:-bottom-[13px] after:h-[2px] after:bg-gold after:content-[""]' : 'text-muted'
+  }`;
+const mobileNavCls = ({ isActive }: { isActive: boolean }) =>
+  `whitespace-nowrap rounded-md px-3 py-2.5 font-medium no-underline hover:bg-bg ${isActive ? 'bg-bg text-ink' : 'text-muted'}`;
 
 function LabsDropdown() {
   const [open, setOpen] = useState(false);
@@ -41,7 +45,7 @@ function LabsDropdown() {
     <div className="relative" ref={ref}>
       <button
         type="button"
-        className="flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 font-medium hover:bg-line/50"
+        className="flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-[0.95rem] font-medium text-muted hover:bg-bg hover:text-ink"
         aria-expanded={open}
         aria-controls="labs-menu"
         onClick={() => setOpen((o) => !o)}
@@ -49,12 +53,15 @@ function LabsDropdown() {
         AI 실험실 <ChevronDown aria-hidden className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
-        <ul id="labs-menu" className="card absolute left-0 top-full z-50 mt-2 w-80 p-2">
+        <ul id="labs-menu" className="absolute left-0 top-full z-50 mt-3 w-[22rem] rounded-card border border-line bg-card p-2 shadow-lift">
           {LAB_LIST.map((l) => (
             <li key={l.id}>
-              <Link to={l.path} className="block rounded-lg px-3 py-2 no-underline hover:bg-bg">
-                <span className={`block font-semibold ${l.color.text}`}>{l.koName}</span>
-                <span className="block text-sm text-muted">{l.apiName}</span>
+              <Link to={l.path} className="flex items-start gap-3 rounded-md px-3 py-2.5 no-underline hover:bg-bg">
+                <span aria-hidden className={`mt-2 h-2 w-2 shrink-0 rounded-full ${l.color.solid}`} />
+                <span>
+                  <span className="block font-semibold text-ink">{l.koName}</span>
+                  <span className="block text-sm text-muted">{l.apiName}</span>
+                </span>
               </Link>
             </li>
           ))}
@@ -99,22 +106,22 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           </button>
         </div>
         <nav aria-label="모바일 메뉴" className="flex flex-col gap-1">
-          <NavLink to="/" end className={navCls} onClick={onClose}>
+          <NavLink to="/" end className={mobileNavCls} onClick={onClose}>
             홈
           </NavLink>
           <p className="mt-2 px-3 text-sm font-semibold text-muted">AI 실험실</p>
           {LAB_LIST.map((l) => (
-            <NavLink key={l.id} to={l.path} className={navCls} onClick={onClose}>
+            <NavLink key={l.id} to={l.path} className={mobileNavCls} onClick={onClose}>
               {l.koName}
             </NavLink>
           ))}
           <hr className="my-2 border-line" />
           {MAIN_LINKS.map((m) => (
-            <NavLink key={m.to} to={m.to} className={navCls} onClick={onClose}>
+            <NavLink key={m.to} to={m.to} className={mobileNavCls} onClick={onClose}>
               {m.label}
             </NavLink>
           ))}
-          <NavLink to="/settings" className={navCls} onClick={onClose}>
+          <NavLink to="/settings" className={mobileNavCls} onClick={onClose}>
             API 연결 설정
           </NavLink>
         </nav>
@@ -131,19 +138,20 @@ export function Header() {
   useEffect(() => setMobileOpen(false), [loc.pathname]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
       <a href="#main" className="skip-link">
         본문으로 건너뛰기
       </a>
-      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
-        <Link to="/" className="flex items-center gap-2 no-underline">
-          <BrandCharacter size={40} />
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
+        <Link to="/" className="flex items-center gap-2.5 no-underline">
+          <BrandCharacter size={34} />
           <span className="whitespace-nowrap leading-tight">
-            <span className="block font-bold text-ink">필로소피 AI 교육 LAB</span>
-            <span className="hidden text-xs text-muted sm:block">Philosophy AI Education Lab</span>
+            <span className="block text-[0.95rem] font-bold tracking-tight text-ink">필로소피 AI 교육 LAB</span>
+            <span className="hidden text-[0.7rem] uppercase tracking-[0.12em] text-muted sm:block">Philosophy AI Education Lab</span>
           </span>
         </Link>
-        <nav aria-label="주 메뉴" className="ml-2 hidden items-center gap-0.5 xl:flex">
+        <span aria-hidden className="mx-2 hidden h-6 w-px bg-line xl:block" />
+        <nav aria-label="주 메뉴" className="hidden items-center gap-0.5 xl:flex">
           <NavLink to="/" end className={navCls}>
             홈
           </NavLink>
@@ -166,10 +174,10 @@ export function Header() {
             <Type aria-hidden className="h-5 w-5" />
             <span className="hidden 2xl:inline">큰 글자</span>
           </button>
-          <NavLink to="/settings" className="btn-secondary hidden whitespace-nowrap no-underline sm:inline-flex">
-            <KeyRound aria-hidden className="h-4 w-4" />
+          <NavLink to="/settings" className="btn-secondary hidden min-h-[40px] whitespace-nowrap py-1.5 sm:inline-flex">
+            <span aria-hidden className={`h-2 w-2 rounded-full ${hasKey ? 'bg-ok' : 'bg-[#9aa3b1]'}`} />
             API 연결 설정
-            <span className={`chip ml-1 whitespace-nowrap ${hasKey ? 'border-ok/40 bg-ok-soft text-ok' : 'border-line text-muted'}`}>{hasKey ? '키 입력됨' : '키 없음'}</span>
+            <span className="text-sm font-medium text-muted">· {hasKey ? '키 입력됨' : '키 없음'}</span>
           </NavLink>
           <button
             type="button"

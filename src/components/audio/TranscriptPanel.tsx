@@ -63,7 +63,7 @@ export function TranscriptPanel({
         {entries
           .filter((e) => e.text.trim())
           .map((e) => (
-            <div key={e.id} className={`rounded-xl p-3 ${e.role === 'user' ? 'bg-bg' : e.role === 'ai' ? 'bg-live-soft' : 'border border-dashed border-line'}`}>
+            <div key={e.id} className={`rounded-lg p-3 ${e.role === 'user' ? 'bg-bg' : e.role === 'ai' ? 'bg-live-soft' : 'border border-dashed border-line'}`}>
               <p className="text-sm font-semibold text-muted">
                 {e.role === 'user' ? labels.user : e.role === 'ai' ? labels.ai : '안내'}
                 {e.languageCode && <span className="ml-1 font-mono">({e.languageCode})</span>}

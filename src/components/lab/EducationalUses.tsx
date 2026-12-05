@@ -22,7 +22,7 @@ export function EducationalUses({ lab, headingLevel = 2 }: { lab: LabId; heading
           <Lightbulb aria-hidden className={`h-6 w-6 ${meta.color.text}`} />
           {meta.apiName}, 수업에서 어떻게 쓸까요?
         </H>
-        <p className={`mt-3 rounded-xl border-l-4 ${meta.color.border} ${meta.color.bg} p-4 text-lg font-semibold`}>{p.headline}</p>
+        <p className={`mt-3 rounded-lg border-l-[3px] ${meta.color.border} ${meta.color.bg} p-4 text-lg font-semibold`}>{p.headline}</p>
       </div>
 
       <div>
@@ -54,7 +54,7 @@ export function EducationalUses({ lab, headingLevel = 2 }: { lab: LabId; heading
         <Sub className="text-lg">수업 단계별 활용</Sub>
         <ol className="mt-3 space-y-2">
           {p.stages.map((s) => (
-            <li key={s.stage} className="grid gap-1 rounded-xl bg-bg p-3 sm:grid-cols-[7rem_1fr]">
+            <li key={s.stage} className="grid gap-1 rounded-lg bg-bg p-3 sm:grid-cols-[7rem_1fr]">
               <span className={`font-bold ${meta.color.text}`}>{s.stage}</span>
               <span>{s.idea}</span>
             </li>
@@ -109,7 +109,7 @@ export function EducationalUses({ lab, headingLevel = 2 }: { lab: LabId; heading
         </Sub>
         <dl className="mt-3 space-y-3">
           {p.pitfalls.map((x) => (
-            <div key={x.risk} className="rounded-xl border border-line p-3">
+            <div key={x.risk} className="rounded-lg border border-line p-3">
               <dt className="font-bold">함정 · {x.risk}</dt>
               <dd className="mt-1">대응 · {x.response}</dd>
             </div>

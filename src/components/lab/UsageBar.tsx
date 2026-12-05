@@ -10,7 +10,7 @@ export function UsageBar({ lab }: { lab: LabId }) {
   const max = limits.maxRequestsPerLab;
   const pct = Math.min(100, Math.round((used / Math.max(1, max)) * 100));
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-card px-4 py-3 text-sm">
+    <div className="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-card px-4 py-3 text-sm">
       <Gauge aria-hidden className="h-5 w-5 text-gold-ink" />
       <span>
         이 탭에서 보낸 실제 요청: <strong>{used}</strong> / 한도 {max}

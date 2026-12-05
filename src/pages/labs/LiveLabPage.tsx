@@ -26,7 +26,7 @@ function VideoPreview({ stream }: { stream: MediaStream }) {
   useEffect(() => {
     if (ref.current) ref.current.srcObject = stream;
   }, [stream]);
-  return <video ref={ref} autoPlay muted playsInline className="aspect-video w-full rounded-xl bg-ink object-contain" aria-label="AI에게 보내는 영상 미리보기(초당 1장 전송)" />;
+  return <video ref={ref} autoPlay muted playsInline className="aspect-video w-full rounded-lg bg-ink object-contain" aria-label="AI에게 보내는 영상 미리보기(초당 1장 전송)" />;
 }
 
 function LiveLab({ ctx }: { ctx: LabContext }) {
@@ -89,7 +89,7 @@ function LiveLab({ ctx }: { ctx: LabContext }) {
                   <button
                     type="button"
                     aria-pressed={s.presetId === p.id}
-                    className={`h-full w-full rounded-xl border p-3 text-left ${s.presetId === p.id ? 'border-live-ink bg-live-soft' : 'border-line bg-card hover:bg-bg'}`}
+                    className={`h-full w-full rounded-lg border p-3 text-left ${s.presetId === p.id ? 'border-live-ink bg-live-soft' : 'border-line bg-card hover:bg-bg'}`}
                     onClick={() => setS({ ...defaultSettings(p.id), subject: s.subject, difficulty: s.difficulty })}
                   >
                     <span className="block font-semibold">{p.name}</span>

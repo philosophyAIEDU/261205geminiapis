@@ -63,23 +63,23 @@ function Cell({ v }: { v: string | boolean }) {
 function Flow({ lab }: { lab: LabId }) {
   const m = LABS[lab];
   return (
-    <div className={`card border-t-4 ${m.color.border} p-5`}>
+    <div className={`card lab-marker ${m.color.marker} p-5`}>
       <h3 className="text-lg">
         {m.apiName} <span className="text-base font-normal text-muted">· {m.koName}</span>
       </h3>
       <ol className="mt-4 grid items-center gap-2 sm:grid-cols-[1fr_auto_1fr_auto_1fr]" aria-label={`${m.apiName} 흐름: 입력, API, 출력`}>
-        <li className="rounded-xl bg-bg p-3 text-sm">
+        <li className="rounded-lg bg-bg p-3 text-sm">
           <span className="mb-1 block font-bold">① 넣는 것</span>
           {m.explainer.inputs.slice(0, 3).join(' · ')}
         </li>
         <li aria-hidden className="text-center text-muted">
           <ArrowRight className="mx-auto h-5 w-5 rotate-90 sm:rotate-0" />
         </li>
-        <li className={`rounded-xl p-3 text-center text-sm font-bold ${m.color.bg} ${m.color.text}`}>② {m.apiName}</li>
+        <li className={`rounded-lg p-3 text-center text-sm font-bold ${m.color.bg} ${m.color.text}`}>② {m.apiName}</li>
         <li aria-hidden className="text-center text-muted">
           <ArrowRight className="mx-auto h-5 w-5 rotate-90 sm:rotate-0" />
         </li>
-        <li className="rounded-xl bg-bg p-3 text-sm">
+        <li className="rounded-lg bg-bg p-3 text-sm">
           <span className="mb-1 block font-bold">③ 나오는 것</span>
           {m.explainer.outputs.join(' · ')}
         </li>
@@ -181,7 +181,7 @@ export default function ComparePage() {
         {/* 좁은 화면: 카드 */}
         <div className="mt-4 space-y-4 md:hidden">
           {ORDER.map((l) => (
-            <article key={l} className={`card border-t-4 ${LABS[l].color.border} p-4`} aria-labelledby={`m-${l}`}>
+            <article key={l} className={`card lab-marker ${LABS[l].color.marker} p-4`} aria-labelledby={`m-${l}`}>
               <h3 id={`m-${l}`} className={`text-lg ${LABS[l].color.text}`}>
                 {LABS[l].apiName}
               </h3>
@@ -210,7 +210,7 @@ export default function ComparePage() {
         <p className="text-muted">같은 수업 단계라도 API마다 맡는 역할이 다릅니다. 각 API가 수업에 더해 주는 것과 연결되는 학습 이론을 비교해 보세요.</p>
         <div className="grid gap-4 lg:grid-cols-2">
           {ORDER.map((l) => (
-            <article key={l} className={`card border-t-4 ${LABS[l].color.border} p-5`} aria-labelledby={`edu-c-${l}`}>
+            <article key={l} className={`card lab-marker ${LABS[l].color.marker} p-5`} aria-labelledby={`edu-c-${l}`}>
               <h3 id={`edu-c-${l}`} className={`text-lg ${LABS[l].color.text}`}>
                 {LABS[l].apiName}
               </h3>

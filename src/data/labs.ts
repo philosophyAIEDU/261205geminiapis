@@ -32,7 +32,7 @@ export interface LabMeta {
   message: string;
   keyword: string;
   uses: string[];
-  color: { text: string; bg: string; border: string; solid: string };
+  color: { text: string; bg: string; border: string; solid: string; marker: string };
   explainer: LabExplainer;
 }
 
@@ -46,7 +46,7 @@ export const LABS: Record<LabId, LabMeta> = {
     message: '학생들이 교재 속 세상을 직접 걸어 다니며 탐색할 수 있다면 어떤 수업이 가능할까요?',
     keyword: '경험하는 AI',
     uses: ['역사 속 장소를 1인칭으로 걸어 보는 탐방 수업', '건축·공간 설계안을 미리 걸어 보는 크리틱', '가상 매장·도시를 관찰하고 토론하는 사례 수업'],
-    color: { text: 'text-genie-ink', bg: 'bg-genie-soft', border: 'border-genie', solid: 'bg-genie-ink' },
+    color: { text: 'text-genie-ink', bg: 'bg-genie-soft', border: 'border-genie', solid: 'bg-genie-ink', marker: 'before:bg-genie' },
     explainer: {
       oneLiner: '글(또는 사진 한 장)로 설명한 장소를, 키보드로 걸어 다닐 수 있는 "움직이는 영상 세계"로 실시간 만들어 주는 AI입니다.',
       analogy:
@@ -88,7 +88,7 @@ export const LABS: Record<LabId, LabMeta> = {
     message: '정답을 대신 알려주는 AI가 아니라, 학생이 스스로 답을 발견하도록 돕는 AI 선생님을 만들어 보세요.',
     keyword: '함께 대화하고 배우는 AI',
     uses: ['소크라테스식 질문으로 개념을 스스로 깨닫게 돕는 튜터', '발표 리허설에 즉시 피드백하는 코치', '화면 공유한 코드 오류를 함께 읽는 조교'],
-    color: { text: 'text-live-ink', bg: 'bg-live-soft', border: 'border-live', solid: 'bg-live-ink' },
+    color: { text: 'text-live-ink', bg: 'bg-live-soft', border: 'border-live', solid: 'bg-live-ink', marker: 'before:bg-live' },
     explainer: {
       oneLiner: '전화 통화하듯 말로 대화하는 AI입니다. 듣고, 생각하고, 바로 목소리로 답하며, 원하면 카메라나 화면도 함께 봅니다.',
       analogy:
@@ -130,7 +130,7 @@ export const LABS: Record<LabId, LabMeta> = {
     message: '서로 다른 언어를 사용하는 학생들도 같은 교실에서 함께 배울 수 있습니다.',
     keyword: '언어를 연결하는 AI',
     uses: ['유학생을 위한 실시간 강의 통역', '해외 초청 특강을 한국어로 듣기', '원문·번역 자막을 비교하는 외국어 수업'],
-    color: { text: 'text-translate-ink', bg: 'bg-translate-soft', border: 'border-translate', solid: 'bg-translate-ink' },
+    color: { text: 'text-translate-ink', bg: 'bg-translate-soft', border: 'border-translate', solid: 'bg-translate-ink', marker: 'before:bg-translate' },
     explainer: {
       oneLiner: '말하는 즉시 다른 언어 음성으로 바꿔 들려주는 "AI 동시통역사"입니다. 원문과 번역문 자막도 함께 보여 줍니다.',
       analogy:
@@ -171,7 +171,7 @@ export const LABS: Record<LabId, LabMeta> = {
     message: '교수님의 판단 기준을 AI에게 전달하고, 반복적인 분류와 평가 업무를 효율화해 보세요.',
     keyword: '분류하고 판단하는 AI',
     uses: ['루브릭 기준으로 과제를 1차 점검(최종 판단은 교수님)', '설문 주관식 응답을 유형별로 분류', '학생 질문을 주제별로 자동 분류'],
-    color: { text: 'text-decision-ink', bg: 'bg-decision-soft', border: 'border-decision', solid: 'bg-decision-ink' },
+    color: { text: 'text-decision-ink', bg: 'bg-decision-soft', border: 'border-decision', solid: 'bg-decision-ink', marker: 'before:bg-decision' },
     explainer: {
       oneLiner: '글을 쓰지 않고 "예/아니요", "보기 중 하나", "몇 점"으로만 답하는 판단 전용 AI입니다. 답마다 얼마나 확신하는지(확률)를 함께 줍니다.',
       analogy:

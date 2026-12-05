@@ -267,7 +267,7 @@ function GenieLab({ ctx }: { ctx: LabContext }) {
                     setScenarioId(s.id);
                     setPrompt(s.prompt);
                   }}
-                  className={`h-full w-full rounded-xl border p-3 text-left ${s.id === scenarioId ? 'border-genie-ink bg-genie-soft' : 'border-line bg-card hover:bg-bg'}`}
+                  className={`h-full w-full rounded-lg border p-3 text-left ${s.id === scenarioId ? 'border-genie-ink bg-genie-soft' : 'border-line bg-card hover:bg-bg'}`}
                 >
                   <span className="block text-sm text-muted">{s.subject}</span>
                   <span className="block font-semibold">{s.title}</span>

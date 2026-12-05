@@ -39,13 +39,15 @@ export function LabShell({ lab, children, extraNotice }: { lab: LabId; children:
 
   return (
     <div>
-      <header className="mb-6">
-        <p className={`text-sm font-semibold tracking-[0.12em] ${meta.color.text}`}>
-          {meta.apiName} · {meta.keyword}
+      <header className="mb-8 border-b border-line pb-8">
+        <p className="flex items-center gap-2 text-sm font-semibold">
+          <span aria-hidden className={`h-2 w-2 rounded-full ${meta.color.solid}`} />
+          <span className={meta.color.text}>{meta.apiName}</span>
+          <span className="font-normal text-muted">· {meta.keyword}</span>
         </p>
-        <h1 className="mt-1 text-3xl sm:text-4xl">{meta.koName}</h1>
-        <p className="mt-2 max-w-3xl text-lg text-muted">{meta.message}</p>
-        <div className="mt-4 flex flex-wrap items-center gap-2" aria-live="polite">
+        <h1 className="mt-3 text-3xl sm:text-[2.5rem] sm:leading-[1.2]">{meta.koName}</h1>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{meta.message}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-2" aria-live="polite">
           <ModeBadge mode={mode} />
           <ModelStatusBadge status={status} />
           <span className="chip border-line bg-card text-muted">{price.freeTierNote}</span>
@@ -84,7 +86,7 @@ export function LabShell({ lab, children, extraNotice }: { lab: LabId; children:
       )}
 
       {hasKey && (
-        <fieldset className="mb-6 flex flex-wrap items-center gap-4 rounded-xl border border-line bg-card p-4">
+        <fieldset className="mb-6 flex flex-wrap items-center gap-4 rounded-card border border-line bg-card p-4 shadow-soft">
           <legend className="px-1 font-semibold">실행 모드</legend>
           <label className="flex items-center gap-2">
             <input type="radio" name={`mode-${lab}`} className="h-5 w-5" checked={mode === 'real'} onChange={() => setChosen('real')} />

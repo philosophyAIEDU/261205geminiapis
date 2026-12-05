@@ -239,7 +239,7 @@ export default function LessonBuilderPage() {
               <legend className="mb-3 font-semibold">사용할 API (여러 개 선택 가능)</legend>
               <div className="grid gap-3 md:grid-cols-2">
                 {LAB_ORDER.map((l) => (
-                  <label key={l} className={`card flex cursor-pointer gap-3 p-4 ${v.labs.includes(l) ? `border-2 ${LABS[l].color.border}` : ''}`}>
+                  <label key={l} className={`card flex cursor-pointer gap-3 p-4 ${v.labs.includes(l) ? `ring-2 ring-inset ring-ink` : ''}`}>
                     <input type="checkbox" className="mt-1 h-5 w-5" checked={v.labs.includes(l)} onChange={() => setV((o) => ({ ...o, labs: toggle(o.labs, l), ideaId: undefined }))} />
                     <span>
                       <span className="block font-bold">
@@ -324,7 +324,7 @@ export default function LessonBuilderPage() {
                   <h4 className="text-lg">수업 흐름</h4>
                   <ol className="mt-2 space-y-3">
                     {draft.sections.map((s, i) => (
-                      <li key={i} className={`card border-l-4 p-4 ${s.lab ? LABS[s.lab].color.border : 'border-line'}`}>
+                      <li key={i} className={`card border-l-[3px] p-4 ${s.lab ? LABS[s.lab].color.border : 'border-line'}`}>
                         <p className="font-bold">
                           {s.phase} · {s.minutes}분 — {s.title}
                         </p>
@@ -372,7 +372,7 @@ export default function LessonBuilderPage() {
                 </button>
               </div>
 
-              <fieldset className="no-print mt-6 rounded-xl border border-line p-4">
+              <fieldset className="no-print mt-6 rounded-lg border border-line p-4">
                 <legend className="px-1 font-semibold">이 브라우저에 입력 저장(선택)</legend>
                 <label className="flex items-start gap-3">
                   <input type="checkbox" className="mt-1 h-5 w-5" checked={consent} onChange={(e) => setConsent(e.target.checked)} />

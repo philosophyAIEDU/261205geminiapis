@@ -4,30 +4,35 @@
  * tests/unit/contrast.test.ts 가 대비를 검사합니다.
  */
 export const tokens = {
-  bg: '#F8F7F3',
+  // 중립 배경·글자 — 차분한 슬레이트 계열
+  bg: '#F6F7F9',
   card: '#FFFFFF',
-  ink: '#253247',
-  muted: '#535E70',
-  line: '#E4E1D8',
-  gold: '#C5A059',
+  ink: '#111C2E',
+  muted: '#4A5466',
+  line: '#E2E5EA',
+  // 브랜드 골드 — 장식은 gold, 글자는 goldInk
+  gold: '#B8924A',
   goldInk: '#7A5A1C',
-  goldSoft: '#F6EEDC',
-  genie: '#8B7EC8',
-  genieInk: '#54468F',
-  genieSoft: '#EEEBF8',
-  live: '#4A7FB5',
-  liveInk: '#2B5A88',
-  liveSoft: '#E6EFF8',
-  translate: '#3BA99C',
-  translateInk: '#1D6B62',
-  translateSoft: '#E2F4F1',
-  decision: '#C5A059',
+  goldSoft: '#F7F1E4',
+  genie: '#7C6FC0',
+  genieInk: '#4E4190',
+  genieSoft: '#F0EEF9',
+  live: '#3F76AE',
+  liveInk: '#24537F',
+  liveSoft: '#EAF1F8',
+  translate: '#2F9A8E',
+  translateInk: '#17655C',
+  translateSoft: '#E6F4F2',
+  decision: '#B8924A',
   decisionInk: '#7A5A1C',
-  decisionSoft: '#F6EEDC',
+  decisionSoft: '#F7F1E4',
   danger: '#A8322D',
-  dangerSoft: '#FBEAE9',
-  ok: '#2E6B3A',
-  okSoft: '#E6F2E8',
+  dangerSoft: '#FBECEB',
+  ok: '#2C6A3A',
+  okSoft: '#E8F3EA',
+  // 어두운 푸터·배너용
+  night: '#0E1726',
+  nightMuted: '#AAB4C3',
 } as const;
 
 /** 글자색 · 배경색 쌍 (대비 테스트 대상) */
@@ -51,6 +56,11 @@ export const TEXT_PAIRS: Array<[string, string, string]> = [
   ['card/genieInk', tokens.card, tokens.genieInk],
   ['card/translateInk', tokens.card, tokens.translateInk],
   ['card/goldInk', tokens.card, tokens.goldInk],
+  ['card/night', tokens.card, tokens.night],
+  ['nightMuted/night', tokens.nightMuted, tokens.night],
+  ['gold/night', tokens.gold, tokens.night],
+  ['muted/liveSoft', tokens.muted, tokens.liveSoft],
+  ['ink/goldSoft', tokens.ink, tokens.goldSoft],
 ];
 
 function channel(c: number): number {

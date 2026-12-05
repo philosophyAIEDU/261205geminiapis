@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Compass, KeyRound, MessagesSquare, Plug, Scale, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Compass, KeyRound, MessagesSquare, Plug, Scale, ShieldCheck } from 'lucide-react';
 import { LAB_LIST } from '../data/labs';
 import { PEDAGOGY } from '../data/pedagogy';
+import { EDUCATION_IDEAS, MAJORS } from '../data/educationIdeas';
+import { TRANSLATE_LANGUAGES } from '../config/languages';
 import { PRICING } from '../config/pricing';
 import { CHECKED_AT } from '../config/sources';
 import { useApiKey } from '../contexts/ApiKeyContext';
-import { BrandCharacter } from '../components/common/BrandCharacter';
 import { ModelStatusBadge } from '../components/common/badges';
+import { SectionHeader } from '../components/common/ui';
 import { Term } from '../components/common/Term';
 
 const DIRECTIONS = [
@@ -15,139 +17,202 @@ const DIRECTIONS = [
   { icon: Scale, title: '교수님 기준으로 돕는 평가', body: '반복적인 분류·1차 점검은 AI가 돕고, 최종 판단과 피드백은 교수님이 합니다.' },
 ];
 
+const STATS = [
+  { value: '4', label: 'Google 최신 API 실험실' },
+  { value: `${EDUCATION_IDEAS.length}`, label: `${MAJORS.length}개 전공 수업 아이디어` },
+  { value: `${TRANSLATE_LANGUAGES.length}`, label: '실시간 통역 지원 언어' },
+  { value: '0', label: '서버에 저장되는 API 키' },
+];
+
+function IconTile({ children }: { children: React.ReactNode }) {
+  return <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-bg text-ink">{children}</span>;
+}
+
 export default function HomePage() {
   const { modelStatus, hasKey } = useApiKey();
   return (
-    <div className="space-y-16">
-      <section className="grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
+    <div className="space-y-20">
+      {/* Hero */}
+      <section className="grid items-center gap-10 lg:grid-cols-[1.25fr_1fr]">
         <div>
-          <p className="text-sm font-semibold tracking-[0.18em] text-gold-ink">PHILOSOPHY AI EDUCATION LAB</p>
-          <h1 className="mt-3 text-4xl leading-tight sm:text-5xl">
+          <p className="eyebrow">Philosophy AI Education Lab</p>
+          <h1 className="mt-4 text-[2.25rem] leading-[1.2] sm:text-[3rem] sm:leading-[1.15]">
             최신 Google AI를
             <br />
-            교수님의 수업으로 직접 실험해 보세요
+            교수님의 수업으로
+            <br className="hidden sm:block" /> 직접 실험해 보세요
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted">
-            가상세계 탐험, 실시간 AI 튜터, 강의 동시통역, 기준에 따른 평가 보조까지. 교수님의 Gemini API 키로 네 가지 최신 API를 안전하게 체험하고, 바로 수업 설계로 이어 가실 수
-            있습니다. 키가 없어도 예시 모드로 둘러보실 수 있습니다.
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+            가상세계 탐험, 실시간 AI 튜터, 강의 동시통역, 기준에 따른 평가 보조까지. 교수님의 Gemini API 키로 네 가지 최신 API를 안전하게 체험하고, 바로 수업 설계로 이어 가실 수 있습니다.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link to="/settings" className="btn-primary no-underline">
-              <KeyRound aria-hidden className="h-5 w-5" /> {hasKey ? 'API 연결 확인하기' : 'API 키 연결하기'}
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to="/settings" className="btn-primary px-5">
+              <KeyRound aria-hidden className="h-4 w-4" /> {hasKey ? 'API 연결 확인하기' : 'API 키 연결하기'}
             </Link>
-            <Link to="/guide" className="btn-secondary no-underline">
+            <Link to="/guide" className="btn-secondary px-5">
               처음이라면 이용 가이드부터
             </Link>
           </div>
+          <p className="mt-4 text-sm text-muted">키가 없어도 예시 모드로 모든 실험실을 둘러보실 수 있습니다.</p>
         </div>
-        <div className="card flex flex-col items-center gap-4 p-8 text-center">
-          <BrandCharacter size={140} />
-          <p className="text-lg font-semibold">AI로 성장하고, 그 성장을 나눈다.</p>
-          <p className="text-muted">필로소피 AI 교육</p>
-        </div>
+
+        <nav aria-label="실험실 바로가기" className="overflow-hidden rounded-card border border-line bg-card shadow-raise">
+          <div className="flex items-center justify-between border-b border-line bg-bg/60 px-5 py-3">
+            <p className="text-sm font-semibold text-ink">AI 실험실</p>
+            <p className="text-xs text-muted">공식 문서 {CHECKED_AT} 확인</p>
+          </div>
+          <ol className="divide-y divide-line">
+            {LAB_LIST.map((l, i) => (
+              <li key={l.id}>
+                <Link to={l.path} className="group flex items-center gap-4 px-5 py-4 no-underline transition-colors hover:bg-bg">
+                  <span className="w-6 text-sm font-semibold tabular-nums text-muted">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center gap-2">
+                      <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${l.color.solid}`} />
+                      <span className="font-semibold text-ink">{l.koName}</span>
+                    </span>
+                    <span className="mt-0.5 block text-sm text-muted">{l.apiName}</span>
+                  </span>
+                  <ArrowUpRight aria-hidden className="h-5 w-5 shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </section>
+
+      {/* 숫자로 보는 실험실 */}
+      <section aria-label="실험실 요약">
+        <dl className="grid grid-cols-2 overflow-hidden rounded-card border border-line bg-card shadow-soft md:grid-cols-4">
+          {STATS.map((s, i) => (
+            <div key={s.label} className={`flex flex-col justify-between px-6 py-6 ${i > 0 ? 'border-line md:border-l' : ''} ${i % 2 === 1 ? 'border-l' : ''} ${i >= 2 ? 'border-t md:border-t-0' : ''}`}>
+              <dt className="text-sm text-muted">{s.label}</dt>
+              <dd className="mt-1 text-3xl font-bold tracking-tight tabular-nums text-ink">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section aria-labelledby="what-api">
-        <h2 id="what-api" className="text-2xl">
-          시작하기 전에: API가 뭔가요?
-        </h2>
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
-          <div className="card p-5">
-            <Plug aria-hidden className="h-7 w-7 text-live-ink" />
-            <h3 className="mt-2 text-lg">API = AI에 연결하는 "콘센트"</h3>
-            <p className="mt-2">
+        <SectionHeader id="what-api" eyebrow="Before you start" title="시작하기 전에: API가 뭔가요?" />
+        <div className="grid gap-5 md:grid-cols-3">
+          <div className="card p-6">
+            <IconTile>
+              <Plug aria-hidden className="h-5 w-5" />
+            </IconTile>
+            <h3 className="mt-4 text-lg">API = AI에 연결하는 "콘센트"</h3>
+            <p className="mt-2 text-muted">
               <Term explain="Application Programming Interface. 프로그램끼리 정해진 방식으로 요청과 응답을 주고받는 창구입니다.">API</Term>는 Google의 AI를 다른 웹사이트·앱에서 불러 쓰는
               통로입니다. 이 사이트는 교수님 대신 그 통로에 요청을 보내고, 돌아온 결과를 보기 쉽게 보여 줍니다.
             </p>
           </div>
-          <div className="card p-5">
-            <KeyRound aria-hidden className="h-7 w-7 text-gold-ink" />
-            <h3 className="mt-2 text-lg">API 키 = 교수님 명의의 "출입증"</h3>
-            <p className="mt-2">
-              Google AI Studio에서 무료로 만들 수 있는 문자열입니다. 사용량과 비용이 이 키의 Google 계정으로 기록되므로, 다른 사람과 공유하지 마세요.
-            </p>
+          <div className="card p-6">
+            <IconTile>
+              <KeyRound aria-hidden className="h-5 w-5" />
+            </IconTile>
+            <h3 className="mt-4 text-lg">API 키 = 교수님 명의의 "출입증"</h3>
+            <p className="mt-2 text-muted">Google AI Studio에서 무료로 만들 수 있는 문자열입니다. 사용량과 비용이 이 키의 Google 계정으로 기록되므로, 다른 사람과 공유하지 마세요.</p>
           </div>
-          <div className="card p-5">
-            <ShieldCheck aria-hidden className="h-7 w-7 text-ok" />
-            <h3 className="mt-2 text-lg">이 사이트는 키를 저장하지 않습니다</h3>
-            <p className="mt-2">키는 지금 열린 탭의 메모리에만 있고, 새로고침하면 사라집니다. 실시간 연결에는 진짜 키 대신 1회용 임시 토큰을 씁니다.</p>
+          <div className="card p-6">
+            <IconTile>
+              <ShieldCheck aria-hidden className="h-5 w-5" />
+            </IconTile>
+            <h3 className="mt-4 text-lg">이 사이트는 키를 저장하지 않습니다</h3>
+            <p className="mt-2 text-muted">키는 지금 열린 탭의 메모리에만 있고, 새로고침하면 사라집니다. 실시간 연결에는 진짜 키 대신 1회용 임시 토큰을 씁니다.</p>
           </div>
         </div>
       </section>
 
       <section aria-labelledby="labs-title">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 id="labs-title" className="text-2xl">
-            네 가지 AI 실험실
-          </h2>
-          <p className="text-sm text-muted">가격·무료 티어 정보는 공식 문서 기준 {CHECKED_AT} 확인</p>
-        </div>
-        <ul className="mt-4 grid gap-5 md:grid-cols-2">
+        <SectionHeader
+          id="labs-title"
+          eyebrow="Labs"
+          title="네 가지 AI 실험실"
+          description="실험실마다 초보자용 설명, 교육적 활용 안내, 예시 모드가 함께 들어 있습니다."
+          aside={<p className="text-sm text-muted">가격·무료 티어 정보: 공식 문서 기준 {CHECKED_AT} 확인</p>}
+        />
+        <ul className="grid gap-5 md:grid-cols-2">
           {LAB_LIST.map((l) => (
-            <li key={l.id} className={`card flex flex-col border-t-4 p-6 ${l.color.border}`}>
+            <li key={l.id} className={`card lab-marker flex flex-col p-7 ${l.color.marker}`}>
               <p className={`text-sm font-semibold ${l.color.text}`}>
-                {l.apiName} · {l.keyword}
+                {l.apiName} <span className="font-normal text-muted">· {l.keyword}</span>
               </p>
-              <h3 className="mt-1 text-xl">{l.koName}</h3>
-              <p className="mt-2 font-medium">{l.summary}</p>
-              <p className="mt-2 text-muted">{l.explainer.oneLiner}</p>
-              <ul className="mt-3 list-disc space-y-1 pl-5 text-[0.95rem]">
+              <h3 className="mt-2 text-xl">{l.koName}</h3>
+              <p className="mt-3 leading-relaxed text-muted">{l.explainer.oneLiner}</p>
+              <ul className="mt-4 space-y-2 border-t border-line pt-4 text-[0.95rem]">
                 {l.uses.map((u) => (
-                  <li key={u}>{u}</li>
+                  <li key={u} className="flex gap-2">
+                    <span aria-hidden className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-muted" />
+                    {u}
+                  </li>
                 ))}
               </ul>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <span className={`chip ${PRICING[l.id].freeTier ? 'border-ok/40 bg-ok-soft text-ok' : 'border-gold/60 bg-gold-soft text-gold-ink'}`}>{PRICING[l.id].freeTierNote}</span>
-                <ModelStatusBadge status={modelStatus[l.id]} />
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
+                <div className="flex flex-wrap gap-2">
+                  <span className={`chip ${PRICING[l.id].freeTier ? 'border-ok/30 bg-ok-soft text-ok' : 'border-gold/40 bg-gold-soft text-gold-ink'}`}>{PRICING[l.id].freeTierNote}</span>
+                  <ModelStatusBadge status={modelStatus[l.id]} />
+                </div>
+                <Link to={l.path} className="btn-secondary">
+                  실험실 열기 <ArrowRight aria-hidden className="h-4 w-4" />
+                </Link>
               </div>
-              <Link to={l.path} className="btn-primary mt-5 self-start no-underline">
-                실험실 열기 <ArrowRight aria-hidden className="h-4 w-4" />
-              </Link>
             </li>
           ))}
         </ul>
       </section>
 
       <section aria-labelledby="edu-title">
-        <h2 id="edu-title" className="text-2xl sm:text-3xl">
-          수업에서는 이렇게 쓸 수 있어요
-        </h2>
-        <p className="mt-2 max-w-3xl text-muted">기능보다 중요한 것은 "수업에서 무엇이 달라지는가"입니다. API마다 교육적 가치, 학습 이론 연결, 수업 단계별 활용법을 정리했습니다.</p>
-        <ul className="mt-5 grid gap-4 md:grid-cols-2">
-          {LAB_LIST.map((l) => (
-            <li key={l.id} className={`card border-l-4 ${l.color.border} p-5`}>
-              <p className={`font-bold ${l.color.text}`}>{l.apiName}</p>
-              <p className="mt-1">{PEDAGOGY[l.id].headline}</p>
-              <p className="mt-2 text-sm text-muted">대표 수업 모형: {PEDAGOGY[l.id].models.map((m) => m.name).join(' · ')}</p>
+        <SectionHeader
+          id="edu-title"
+          eyebrow="In the classroom"
+          title="수업에서는 이렇게 쓸 수 있어요"
+          description={'기능보다 중요한 것은 "수업에서 무엇이 달라지는가"입니다. API마다 교육적 가치, 학습 이론 연결, 수업 단계별 활용법을 정리했습니다.'}
+          aside={
+            <Link to="/guide#pedagogy" className="btn-secondary">
+              교육적 활용 안내 자세히 보기 <ArrowRight aria-hidden className="h-4 w-4" />
+            </Link>
+          }
+        />
+        <ul className="grid overflow-hidden rounded-card border border-line bg-card shadow-soft md:grid-cols-2">
+          {LAB_LIST.map((l, i) => (
+            <li key={l.id} className={`p-7 ${i % 2 === 1 ? 'md:border-l' : ''} ${i >= 1 ? 'border-t' : ''} ${i === 1 ? 'md:border-t-0' : ''} border-line`}>
+              <p className="flex items-center gap-2 text-sm font-semibold text-ink">
+                <span aria-hidden className={`h-2 w-2 rounded-full ${l.color.solid}`} />
+                {l.apiName}
+              </p>
+              <p className="mt-3 leading-relaxed">{PEDAGOGY[l.id].headline}</p>
+              <p className="mt-4 text-sm text-muted">
+                <span className="font-semibold text-ink">대표 수업 모형</span> · {PEDAGOGY[l.id].models.map((m) => m.name).join(' · ')}
+              </p>
             </li>
           ))}
         </ul>
-        <Link to="/guide#pedagogy" className="btn btn-secondary mt-5">
-          교육적 활용 안내 자세히 보기 <ArrowRight aria-hidden className="h-4 w-4" />
-        </Link>
       </section>
 
-      <section aria-labelledby="dir-title">
-        <h2 id="dir-title" className="text-2xl">
+      <section aria-labelledby="dir-title" className="rounded-card bg-night px-6 py-12 text-night-muted sm:px-10">
+        <p className="eyebrow text-gold">Our approach</p>
+        <h2 id="dir-title" className="section-title mt-2 text-card">
           이 실험실이 지향하는 세 가지 수업
         </h2>
-        <ul className="mt-4 grid gap-4 md:grid-cols-3">
-          {DIRECTIONS.map((d) => (
-            <li key={d.title} className="card p-5">
-              <d.icon aria-hidden className="h-7 w-7 text-gold-ink" />
-              <h3 className="mt-2 text-lg">{d.title}</h3>
-              <p className="mt-2 text-muted">{d.body}</p>
+        <ul className="mt-8 grid gap-8 md:grid-cols-3">
+          {DIRECTIONS.map((d, i) => (
+            <li key={d.title} className="border-t border-white/15 pt-5">
+              <p className="flex items-center gap-2 text-sm font-semibold tabular-nums text-gold">
+                <d.icon aria-hidden className="h-4 w-4" /> {String(i + 1).padStart(2, '0')}
+              </p>
+              <h3 className="mt-3 text-lg text-card">{d.title}</h3>
+              <p className="mt-2 leading-relaxed">{d.body}</p>
             </li>
           ))}
         </ul>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link to="/ideas" className="btn-secondary no-underline">
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link to="/ideas" className="btn bg-card text-ink hover:bg-bg">
             전공별 활용 사례 보기
           </Link>
-          <Link to="/lesson-builder" className="btn-secondary no-underline">
+          <Link to="/lesson-builder" className="btn border border-white/25 text-card hover:bg-white/10">
             나만의 수업 설계하기
           </Link>
-          <Link to="/compare" className="btn-secondary no-underline">
+          <Link to="/compare" className="btn border border-white/25 text-card hover:bg-white/10">
             네 API 한눈에 비교
           </Link>
         </div>

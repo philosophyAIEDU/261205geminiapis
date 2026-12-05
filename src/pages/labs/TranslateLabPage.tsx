@@ -125,7 +125,7 @@ function TranslateLab({ ctx }: { ctx: LabContext }) {
                 disabled={busy}
                 aria-pressed={presetId === p.id}
                 onClick={() => applyPreset(p.id)}
-                className={`h-full w-full rounded-xl border p-3 text-left ${presetId === p.id ? 'border-translate-ink bg-translate-soft' : 'border-line bg-card hover:bg-bg'}`}
+                className={`h-full w-full rounded-lg border p-3 text-left ${presetId === p.id ? 'border-translate-ink bg-translate-soft' : 'border-line bg-card hover:bg-bg'}`}
               >
                 <span className="block font-semibold">{p.name}</span>
                 <span className="block text-sm text-muted">{p.summary}</span>
