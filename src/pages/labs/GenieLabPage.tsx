@@ -1,6 +1,6 @@
 import { useLocation } from 'react-router-dom';
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ImagePlus, Play, Plus, Sparkles, Square, X } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ImagePlus, Maximize2, Minimize2, Play, Plus, Sparkles, Square, X } from 'lucide-react';
 import { LabShell, type LabContext } from '../../components/lab/LabShell';
 import { ErrorNotice } from '../../components/common/ErrorNotice';
 import { Notice } from '../../components/common/ui';
@@ -63,6 +63,28 @@ function GenieLab({ ctx }: { ctx: LabContext }) {
   const [notice, setNotice] = useState<string | null>(null);
   const [remaining, setRemaining] = useState(0);
   const [focused, setFocused] = useState(false);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const fullscreenSupported = typeof document !== 'undefined' && !!document.fullscreenEnabled;
+  useEffect(() => {
+    const onChange = () => setIsFullscreen(document.fullscreenElement === stageRef.current && !!stageRef.current);
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
+  /** 세계 화면 전체 화면 전환 — 키보드 조작이 계속되도록 화면 요소 자체를 확대하고 포커스를 유지 */
+  const toggleFullscreen = useCallback(async () => {
+    const el = stageRef.current;
+    if (!el) return;
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else {
+        await el.requestFullscreen();
+        el.focus();
+      }
+    } catch {
+      setNotice('이 브라우저에서는 전체 화면을 열 수 없습니다.');
+    }
+  }, []);
   const [impulseText, setImpulseText] = useState('');
   const [activeTransport, setActiveTransport] = useState<GenieTransport>('webrtc');
   const sessionRef = useRef<GenieSession | null>(null);
@@ -220,6 +242,11 @@ function GenieLab({ ctx }: { ctx: LabContext }) {
   };
 
   const onKeyDown = (e: KeyboardEvent) => {
+    if (e.code === 'KeyF' && !e.repeat && fullscreenSupported) {
+      e.preventDefault();
+      void toggleFullscreen();
+      return;
+    }
     const s = sessionRef.current;
     if (!s) return;
     const k = KEY_MAP[e.code];
@@ -369,9 +396,10 @@ function GenieLab({ ctx }: { ctx: LabContext }) {
               {error && <ErrorNotice error={error} />}
               {notice && <Notice tone="info">{notice}</Notice>}
               <div
+                ref={stageRef}
                 tabIndex={0}
                 role="application"
-                aria-label="Genie 세계 화면. 클릭하거나 포커스한 뒤 W A S D로 이동, 방향키로 시선, E와 Q로 세계 변화"
+                aria-label="Genie 세계 화면. 클릭하거나 포커스한 뒤 W A S D로 이동, 방향키로 시선, E와 Q로 세계 변화, F로 전체 화면"
                 onKeyDown={onKeyDown}
                 onKeyUp={onKeyUp}
                 onFocus={() => setFocused(true)}
@@ -379,7 +407,7 @@ function GenieLab({ ctx }: { ctx: LabContext }) {
                   setFocused(false);
                   sessionRef.current?.releaseAll();
                 }}
-                className={`relative aspect-video overflow-hidden rounded-card bg-ink outline-none ${focused ? 'ring-4 ring-genie' : ''}`}
+                className={`relative overflow-hidden bg-ink outline-none ${isFullscreen ? 'h-screen w-screen' : `aspect-video rounded-card ${focused ? 'ring-4 ring-genie' : ''}`}`}
                 data-testid="genie-stage"
               >
                 <video ref={videoRef} autoPlay playsInline className={`h-full w-full object-contain ${activeTransport === 'webrtc' ? '' : 'hidden'}`} />
@@ -387,6 +415,27 @@ function GenieLab({ ctx }: { ctx: LabContext }) {
                 {status !== 'live' && (
                   <div className="absolute inset-0 flex items-center justify-center p-6 text-center text-white/80">
                     {status === 'generating' ? '첫 장면을 그리는 중입니다… (5~9초)' : status === 'idle' ? '시작을 누르면 이곳에 AI가 만든 세계가 나타납니다.' : STATUS_TEXT[status]}
+                  </div>
+                )}
+                {fullscreenSupported && (
+                  <div className="absolute right-3 top-3 flex items-center gap-2">
+                    {isFullscreen && (status === 'live' || status === 'generating') && (
+                      <span className="rounded-lg bg-ink/70 px-3 py-1.5 font-mono text-sm text-white">남은 시간 {mmss(remaining)}</span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => void toggleFullscreen()}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-ink/70 px-3 py-1.5 text-sm font-semibold text-white hover:bg-ink/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                      aria-label={isFullscreen ? '전체 화면 끝내기 (F 또는 Esc)' : '전체 화면으로 보기 (F)'}
+                    >
+                      {isFullscreen ? <Minimize2 aria-hidden className="h-4 w-4" /> : <Maximize2 aria-hidden className="h-4 w-4" />}
+                      {isFullscreen ? '작게 보기' : '전체 화면'}
+                    </button>
+                  </div>
+                )}
+                {isFullscreen && status === 'live' && (
+                  <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-lg bg-ink/70 px-3 py-1 text-sm text-white">
+                    W A S D 이동 · 방향키 시선 · Esc로 나가기
                   </div>
                 )}
                 {status === 'live' && !focused && <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-ink/70 px-3 py-1 text-sm text-white">화면을 클릭하면 키보드로 움직일 수 있어요</div>}
