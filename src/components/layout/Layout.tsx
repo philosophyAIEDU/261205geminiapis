@@ -5,10 +5,11 @@ import { Footer } from './Footer';
 import { ErrorBoundary } from '../common/ErrorBoundary';
 
 export function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0 });
-  }, [pathname]);
+    // 해시(#항목)가 있으면 페이지가 직접 해당 위치로 이동하므로 맨 위로 올리지 않음
+    if (!hash) window.scrollTo({ top: 0 });
+  }, [pathname, hash]);
   return (
     <div className="flex min-h-screen flex-col">
       <Header />

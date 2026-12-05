@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Compass, KeyRound, MessagesSquare, Plug, Scale, ShieldCheck } from 'lucide-react';
 import { LAB_LIST } from '../data/labs';
+import { PEDAGOGY } from '../data/pedagogy';
 import { PRICING } from '../config/pricing';
 import { CHECKED_AT } from '../config/sources';
 import { useApiKey } from '../contexts/ApiKeyContext';
@@ -105,6 +106,25 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="edu-title">
+        <h2 id="edu-title" className="text-2xl sm:text-3xl">
+          수업에서는 이렇게 쓸 수 있어요
+        </h2>
+        <p className="mt-2 max-w-3xl text-muted">기능보다 중요한 것은 "수업에서 무엇이 달라지는가"입니다. API마다 교육적 가치, 학습 이론 연결, 수업 단계별 활용법을 정리했습니다.</p>
+        <ul className="mt-5 grid gap-4 md:grid-cols-2">
+          {LAB_LIST.map((l) => (
+            <li key={l.id} className={`card border-l-4 ${l.color.border} p-5`}>
+              <p className={`font-bold ${l.color.text}`}>{l.apiName}</p>
+              <p className="mt-1">{PEDAGOGY[l.id].headline}</p>
+              <p className="mt-2 text-sm text-muted">대표 수업 모형: {PEDAGOGY[l.id].models.map((m) => m.name).join(' · ')}</p>
+            </li>
+          ))}
+        </ul>
+        <Link to="/guide#pedagogy" className="btn btn-secondary mt-5">
+          교육적 활용 안내 자세히 보기 <ArrowRight aria-hidden className="h-4 w-4" />
+        </Link>
       </section>
 
       <section aria-labelledby="dir-title">

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { GraduationCap } from 'lucide-react';
+import { GraduationCap, Lightbulb } from 'lucide-react';
 import type { LabId } from '../../config/models';
 import { LABS } from '../../data/labs';
 import { PRICING } from '../../config/pricing';
@@ -10,6 +10,7 @@ import { ModeBadge, ModelStatusBadge } from '../common/badges';
 import { Accordion } from '../common/Accordion';
 import { Notice } from '../common/ui';
 import { ApiExplainer } from './ApiExplainer';
+import { EducationalUses } from './EducationalUses';
 import { ApiKeyPanel } from './ApiKeyPanel';
 import { EthicsPanel } from './EthicsPanel';
 import { UsageBar } from './UsageBar';
@@ -62,6 +63,14 @@ export function LabShell({ lab, children, extraNotice }: { lab: LabId; children:
         <p className="mt-4">
           네 API를 한눈에 비교하려면 <Link to="/compare">API 비교</Link>, 용어 전체는 <Link to="/guide">이용 가이드</Link>를 보세요.
         </p>
+      </Accordion>
+
+      <Accordion
+        title={`${meta.apiName}를 수업에서 어떻게 활용할까요? (교육적 활용 안내)`}
+        icon={<Lightbulb aria-hidden className={`h-5 w-5 ${meta.color.text}`} />}
+        className="mb-6"
+      >
+        <EducationalUses lab={lab} headingLevel={3} />
       </Accordion>
 
       {!hasKey && (

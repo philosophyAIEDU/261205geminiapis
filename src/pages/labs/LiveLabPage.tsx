@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom';
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Camera, MonitorUp, Play, Send, VideoOff } from 'lucide-react';
 import { LabShell, type LabContext } from '../../components/lab/LabShell';
@@ -31,7 +32,9 @@ function VideoPreview({ stream }: { stream: MediaStream }) {
 function LiveLab({ ctx }: { ctx: LabContext }) {
   const id = useId();
   const { limits } = useSettings();
-  const [s, setS] = useState<TutorSettings>(() => defaultSettings('socratic'));
+  const loc = useLocation();
+  const presetFromState = (loc.state as { tutorPresetId?: string } | null)?.tutorPresetId;
+  const [s, setS] = useState<TutorSettings>(() => defaultSettings(TUTOR_PRESETS.some((p) => p.id === presetFromState) ? presetFromState! : 'socratic'));
   const [voice, setVoice] = useState<string>('Fola');
   const [thinking, setThinking] = useState<ThinkingLevel>('MINIMAL');
   const [proactive, setProactive] = useState(false);

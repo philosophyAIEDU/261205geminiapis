@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom';
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ImagePlus, Play, Plus, Sparkles, Square, X } from 'lucide-react';
 import { LabShell, type LabContext } from '../../components/lab/LabShell';
@@ -49,7 +50,9 @@ function GenieLab({ ctx }: { ctx: LabContext }) {
   const { limits, addRequests, canRequest } = useSettings();
   const { reportStatus } = useApiKey();
   const { confirm, dialog } = useConfirmRun('genie');
-  const [scenarioId, setScenarioId] = useState(GENIE_SCENARIOS[0].id);
+  const loc = useLocation();
+  const presetFromState = (loc.state as { genieScenarioId?: string } | null)?.genieScenarioId;
+  const [scenarioId, setScenarioId] = useState(GENIE_SCENARIOS.find((g) => g.id === presetFromState)?.id ?? GENIE_SCENARIOS[0].id);
   const scenario = GENIE_SCENARIOS.find((s) => s.id === scenarioId) ?? GENIE_SCENARIOS[0];
   const [prompt, setPrompt] = useState(scenario.prompt);
   const [transportPref, setTransportPref] = useState<GenieTransport>('webrtc');

@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom';
 import { useId, useMemo, useRef, useState } from 'react';
 import { ArrowLeftRight, Maximize2, Play } from 'lucide-react';
 import { LabShell, type LabContext } from '../../components/lab/LabShell';
@@ -42,7 +43,9 @@ function ClassroomCaptions({ entries, example }: { entries: TranscriptEntry[]; e
 function TranslateLab({ ctx }: { ctx: LabContext }) {
   const id = useId();
   const { limits } = useSettings();
-  const [presetId, setPresetId] = useState(TRANSLATE_PRESETS[0].id);
+  const loc = useLocation();
+  const presetFromState = (loc.state as { translatePresetId?: string } | null)?.translatePresetId;
+  const [presetId, setPresetId] = useState(TRANSLATE_PRESETS.find((p) => p.id === presetFromState)?.id ?? TRANSLATE_PRESETS[0].id);
   const preset = TRANSLATE_PRESETS.find((p) => p.id === presetId) ?? TRANSLATE_PRESETS[0];
   const [langA, setLangA] = useState(preset.langA);
   const [langB, setLangB] = useState(preset.langB);
