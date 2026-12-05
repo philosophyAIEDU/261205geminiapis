@@ -1,0 +1,104 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+  html.large-text {
+    font-size: 125%;
+  }
+  body {
+    @apply bg-bg font-sans text-base text-ink antialiased;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  h1, h2, h3, h4 {
+    @apply font-bold tracking-tight text-ink;
+    line-height: 1.35;
+  }
+  a {
+    @apply underline-offset-4;
+  }
+  :focus-visible {
+    outline: 3px solid #2B5A88;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .skip-link {
+    @apply absolute left-2 top-2 z-[100] -translate-y-24 rounded-lg bg-ink px-4 py-2 text-card transition-transform;
+  }
+  .skip-link:focus {
+    @apply translate-y-0;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-line bg-card shadow-soft;
+  }
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-card hover:bg-[#1a2434];
+  }
+  .btn-secondary {
+    @apply btn border border-line bg-card text-ink hover:bg-bg;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-card hover:bg-[#8c2925];
+  }
+  .btn-ghost {
+    @apply btn text-ink hover:bg-line/50;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-card px-3 py-2 text-ink placeholder:text-muted focus:border-live-ink;
+  }
+  .label {
+    @apply mb-1 block text-sm font-semibold text-ink;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-sm font-medium;
+  }
+  .example-frame {
+    @apply rounded-card border-2 border-dashed border-muted/60 bg-[repeating-linear-gradient(135deg,#fff,#fff_12px,#faf9f5_12px,#faf9f5_24px)];
+  }
+  .prose-ko p + p {
+    @apply mt-3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  header, footer, nav, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+  .card {
+    box-shadow: none;
+    border-color: #ccc;
+    break-inside: avoid;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+.print-only {
+  display: none;
+}
