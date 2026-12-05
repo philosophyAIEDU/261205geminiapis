@@ -145,7 +145,7 @@ export default function ComparePage() {
         </p>
 
         {/* 넓은 화면: 표 */}
-        <div className="mt-4 hidden overflow-x-auto md:block">
+        <div className="mt-4 hidden overflow-x-auto md:block" tabIndex={0} role="region" aria-label="API 비교표(좌우로 스크롤 가능)">
           <table className="w-full min-w-[760px] border-collapse text-left text-[0.95rem]">
             <caption className="sr-only">Genie 4, Gemini 4 Live, Gemini 4 Live Translate, Gemini Decision 1 비교</caption>
             <thead>
