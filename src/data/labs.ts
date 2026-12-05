@@ -34,11 +34,17 @@ export interface LabMeta {
   uses: string[];
   color: { text: string; bg: string; border: string; solid: string; marker: string };
   explainer: LabExplainer;
+  /** 공식 출시일. 출처: aistudio.google.com/docs/changelog (2026-12-05 확인) */
+  release: { date: string; label: string; note: string };
 }
+
+/** 출시일 출처(공식 변경 내역) */
+export const RELEASE_SOURCE_URL = 'https://aistudio.google.com/docs/changelog';
 
 export const LABS: Record<LabId, LabMeta> = {
   genie: {
     id: 'genie',
+    release: { date: '2026-11-19', label: '2026년 11월 19일', note: 'Interactions API에서 정식 출시(GA)' },
     path: '/lab/genie',
     apiName: 'Genie 4',
     koName: 'AI 가상세계 실험실',
@@ -81,6 +87,7 @@ export const LABS: Record<LabId, LabMeta> = {
   },
   live: {
     id: 'live',
+    release: { date: '2026-12-02', label: '2026년 12월 2일', note: 'Live API에서 출시' },
     path: '/lab/live',
     apiName: 'Gemini 4 Live',
     koName: '실시간 AI 교수·학습 실험실',
@@ -123,6 +130,7 @@ export const LABS: Record<LabId, LabMeta> = {
   },
   translate: {
     id: 'translate',
+    release: { date: '2026-12-02', label: '2026년 12월 2일', note: 'Live API에서 출시' },
     path: '/lab/translate',
     apiName: 'Gemini 4 Live Translate',
     koName: '실시간 통역 실험실',
@@ -164,6 +172,7 @@ export const LABS: Record<LabId, LabMeta> = {
   },
   decision: {
     id: 'decision',
+    release: { date: '2026-11-11', label: '2026년 11월 11일', note: 'Decisions API와 함께 출시' },
     path: '/lab/decision',
     apiName: 'Gemini Decision 1',
     koName: 'AI 판단·평가 실험실',

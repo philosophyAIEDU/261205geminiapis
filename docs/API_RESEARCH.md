@@ -160,3 +160,15 @@
 - Live·Translate의 지역 제한
 - SynthID 워터마크 포함 여부
 - 실제 키로 호출했을 때의 응답(이 환경에 사용자 키가 없어 실제 호출 검증은 하지 않음) → TEST_REPORT.md에 "🔑 사용자 키 입력 후 검증 필요"로 표기
+
+## 출시일 (2026-12-05 확인)
+
+출처: Google 공식 변경 내역 https://aistudio.google.com/docs/changelog
+(모델 문서의 "Latest update" 월은 출시일이 아니라 최종 업데이트이므로 사용하지 않음)
+
+| API | 출시일 | 변경 내역 문구 |
+|---|---|---|
+| Gemini Decision 1 (Decisions API) | 2026-11-11 | "Released Gemini Decision 1 … and the Decisions API" |
+| Genie 4 (Interactions API) | 2026-11-19 | "Genie 4 (`genie-4`) generally available (GA)" |
+| Gemini 4 Live | 2026-12-02 | "Released Gemini 4 Live" |
+| Gemini 4 Live Translate | 2026-12-02 | "Released Gemini 4 Live Translate" |

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
+  CalendarDays,
   Compass,
   KeyRound,
   MessagesSquare,
@@ -9,7 +10,7 @@ import {
   Scale,
   ShieldCheck,
 } from "lucide-react";
-import { LAB_LIST } from "../data/labs";
+import { LAB_LIST, RELEASE_SOURCE_URL } from "../data/labs";
 import { PEDAGOGY } from "../data/pedagogy";
 import { EDUCATION_IDEAS, MAJORS } from "../data/educationIdeas";
 import { TRANSLATE_LANGUAGES } from "../config/languages";
@@ -152,6 +153,10 @@ export default function HomePage() {
                       className={`mt-0.5 block text-sm font-medium ${LAB_STYLE[l.id].ink}`}
                     >
                       {l.apiName}
+                      <span className="font-normal text-muted">
+                        {" "}
+                        · {l.release.label} 출시
+                      </span>
                     </span>
                   </span>
                   <ArrowUpRight
@@ -186,6 +191,65 @@ export default function HomePage() {
             </div>
           ))}
         </dl>
+      </section>
+
+      {/* 출시 일정 */}
+      <section aria-labelledby="release-timeline">
+        <div className="card overflow-hidden">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line bg-gradient-to-r from-gold-soft via-card to-live-soft px-6 py-5 sm:px-8">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-gold-soft text-ink">
+                <CalendarDays aria-hidden className="h-5 w-5" />
+              </span>
+              <div>
+                <h2 id="release-timeline" className="text-xl">
+                  언제 나온 API인가요?
+                </h2>
+                <p className="text-sm text-muted">
+                  네 API 모두 2026년 11~12월에 공개된 최신 API입니다.
+                </p>
+              </div>
+            </div>
+            <p className="text-xs text-muted">
+              출처:{" "}
+              <a
+                href={RELEASE_SOURCE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline"
+              >
+                Google 공식 변경 내역
+                <span className="sr-only"> (새 창에서 열림)</span>
+              </a>{" "}
+              · {CHECKED_AT} 확인
+            </p>
+          </div>
+          <ol className="grid gap-0 sm:grid-cols-2 lg:grid-cols-4">
+            {[...LAB_LIST]
+              .sort((a, b) => a.release.date.localeCompare(b.release.date))
+              .map((l, i) => (
+                <li
+                  key={l.id}
+                  className={`relative px-6 py-6 sm:px-8 ${i > 0 ? "border-t border-line sm:border-t-0" : ""} ${i % 2 === 1 ? "sm:border-l sm:border-line" : ""} ${i >= 2 ? "sm:border-t lg:border-t-0" : ""} ${i > 0 ? "lg:border-l lg:border-line" : ""}`}
+                >
+                  <span
+                    aria-hidden
+                    className={`absolute left-6 top-0 h-[3px] w-10 rounded-b-sm sm:left-8 ${LAB_STYLE[l.id].solid}`}
+                  />
+                  <p className="text-sm font-semibold tabular-nums text-ink">
+                    <time dateTime={l.release.date}>{l.release.label}</time>
+                  </p>
+                  <div className="mt-3 flex items-center gap-3">
+                    <LabIcon lab={l.id} size="sm" />
+                    <p className={`font-semibold ${l.color.text}`}>
+                      {l.apiName}
+                    </p>
+                  </div>
+                  <p className="mt-2 text-sm text-muted">{l.release.note}</p>
+                </li>
+              ))}
+          </ol>
+        </div>
       </section>
 
       <section aria-labelledby="what-api">
@@ -266,6 +330,10 @@ export default function HomePage() {
                     </span>
                   </p>
                   <h3 className="mt-1 text-xl">{l.koName}</h3>
+                  <p className="mt-1 text-xs text-muted">
+                    <time dateTime={l.release.date}>{l.release.label}</time>{" "}
+                    출시
+                  </p>
                 </div>
               </div>
               <div className="flex flex-1 flex-col px-7 pb-7 pt-5">
