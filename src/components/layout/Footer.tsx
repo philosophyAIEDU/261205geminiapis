@@ -7,6 +7,12 @@ const linkCls = 'text-night-muted no-underline hover:text-card hover:underline';
 export function Footer() {
   return (
     <footer className="mt-12 bg-night text-night-muted">
+      <div aria-hidden className="flex h-1">
+        <span className="flex-1 bg-genie" />
+        <span className="flex-1 bg-live" />
+        <span className="flex-1 bg-translate" />
+        <span className="flex-1 bg-gold" />
+      </div>
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
         <div>
           <div className="flex items-center gap-3">
@@ -35,6 +41,11 @@ export function Footer() {
         <nav aria-label="푸터 자료 메뉴">
           <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-card">자료</h2>
           <ul className="mt-4 space-y-2.5 text-[0.95rem]">
+            <li>
+              <Link to="/learn" className={linkCls}>
+                API 쉽게 배우기
+              </Link>
+            </li>
             <li>
               <Link to="/ideas" className={linkCls}>
                 전공별 활용 사례

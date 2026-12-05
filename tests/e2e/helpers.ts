@@ -13,6 +13,7 @@ export const ROUTES: Array<[string, RegExp]> = [
   ['/lesson-builder', /수업안 빌더/],
   ['/compare', /비교/],
   ['/guide', /이용 가이드/],
+  ['/learn', /API 쉽게 배우기/],
   ['/settings', /설정/],
 ];
 

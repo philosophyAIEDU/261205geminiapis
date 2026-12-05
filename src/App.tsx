@@ -14,6 +14,7 @@ const IdeasPage = lazy(() => import('./pages/IdeasPage'));
 const LessonBuilderPage = lazy(() => import('./pages/LessonBuilderPage'));
 const ComparePage = lazy(() => import('./pages/ComparePage'));
 const GuidePage = lazy(() => import('./pages/GuidePage'));
+const LearnPage = lazy(() => import('./pages/LearnPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
@@ -43,6 +44,7 @@ export function App() {
                   <Route path="lesson-builder" element={<LessonBuilderPage />} />
                   <Route path="compare" element={<ComparePage />} />
                   <Route path="guide" element={<GuidePage />} />
+                  <Route path="learn" element={<LearnPage />} />
                   <Route path="settings" element={<SettingsPage />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Route>

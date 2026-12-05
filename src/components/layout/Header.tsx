@@ -7,8 +7,9 @@ import { useApiKey } from '../../contexts/ApiKeyContext';
 import { useSettings } from '../../contexts/SettingsContext';
 
 const MAIN_LINKS = [
-  { to: '/ideas', label: '전공별 활용 사례' },
-  { to: '/lesson-builder', label: '나만의 수업 설계' },
+  { to: '/learn', label: 'API 쉽게 배우기' },
+  { to: '/ideas', label: '활용 사례' },
+  { to: '/lesson-builder', label: '수업 설계' },
   { to: '/compare', label: 'API 비교' },
   { to: '/guide', label: '이용 가이드' },
 ];
@@ -139,6 +140,12 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
+      <div aria-hidden className="flex h-1">
+        <span className="flex-1 bg-genie" />
+        <span className="flex-1 bg-live" />
+        <span className="flex-1 bg-translate" />
+        <span className="flex-1 bg-gold" />
+      </div>
       <a href="#main" className="skip-link">
         본문으로 건너뛰기
       </a>

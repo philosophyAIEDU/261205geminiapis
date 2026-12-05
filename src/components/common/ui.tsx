@@ -7,11 +7,15 @@ export function Card({ children, className = '', as: As = 'div' }: { children: R
 
 export function PageHeader({ eyebrow, title, description, children }: { eyebrow?: string; title: string; description?: ReactNode; children?: ReactNode }) {
   return (
-    <header className="mb-10 border-b border-line pb-8">
-      {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
-      <h1 className="text-3xl sm:text-[2.5rem] sm:leading-[1.2]">{title}</h1>
-      {description && <div className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{description}</div>}
-      {children}
+    <header className="relative mb-10 overflow-hidden rounded-card border border-line bg-gradient-to-br from-gold-soft via-card to-live-soft px-6 py-9 sm:px-10 sm:py-11">
+      <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-genie/10 blur-2xl" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-24 right-1/4 h-52 w-52 rounded-full bg-translate/10 blur-2xl" />
+      <div className="relative">
+        {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
+        <h1 className="text-3xl sm:text-[2.5rem] sm:leading-[1.2]">{title}</h1>
+        {description && <div className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{description}</div>}
+        {children}
+      </div>
     </header>
   );
 }

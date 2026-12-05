@@ -13,6 +13,8 @@ import { ApiExplainer } from './ApiExplainer';
 import { EducationalUses } from './EducationalUses';
 import { ApiKeyPanel } from './ApiKeyPanel';
 import { EthicsPanel } from './EthicsPanel';
+import { LabIcon } from './LabIcon';
+import { LAB_STYLE } from './labStyle';
 import { UsageBar } from './UsageBar';
 
 export type LabMode = 'real' | 'example';
@@ -36,22 +38,31 @@ export function LabShell({ lab, children, extraNotice }: { lab: LabId; children:
   const mode: LabMode = hasKey ? chosen : 'example';
   const price = PRICING[lab];
   const status = modelStatus[lab];
+  const st = LAB_STYLE[lab];
 
   return (
     <div>
-      <header className="mb-8 border-b border-line pb-8">
-        <p className="flex items-center gap-2 text-sm font-semibold">
-          <span aria-hidden className={`h-2 w-2 rounded-full ${meta.color.solid}`} />
-          <span className={meta.color.text}>{meta.apiName}</span>
-          <span className="font-normal text-muted">· {meta.keyword}</span>
-        </p>
-        <h1 className="mt-3 text-3xl sm:text-[2.5rem] sm:leading-[1.2]">{meta.koName}</h1>
-        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{meta.message}</p>
-        <div className="mt-5 flex flex-wrap items-center gap-2" aria-live="polite">
-          <ModeBadge mode={mode} />
-          <ModelStatusBadge status={status} />
-          <span className="chip border-line bg-card text-muted">{price.freeTierNote}</span>
-          <span className="chip border-line bg-card text-muted">공식 문서 확인일 {CHECKED_AT}</span>
+      <header className={`relative mb-8 overflow-hidden rounded-card border ${st.border} ${st.wash} px-6 py-8 sm:px-10 sm:py-10`}>
+        <div aria-hidden className={`pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-20 blur-2xl ${st.solid}`} />
+        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start">
+          <LabIcon lab={lab} size="lg" />
+          <div className="min-w-0">
+            <p className="text-sm font-semibold">
+              <span className={st.ink}>{meta.apiName}</span>
+              <span className="font-normal text-muted"> · {meta.keyword}</span>
+            </p>
+            <h1 className="mt-2 text-3xl sm:text-[2.5rem] sm:leading-[1.2]">{meta.koName}</h1>
+            <p className="mt-3 max-w-3xl text-lg leading-relaxed text-muted">{meta.message}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-2" aria-live="polite">
+              <ModeBadge mode={mode} />
+              <ModelStatusBadge status={status} />
+              <span className="chip border-line bg-card text-muted">{price.freeTierNote}</span>
+              <span className="chip border-line bg-card text-muted">공식 문서 확인일 {CHECKED_AT}</span>
+              <Link to={`/learn#${lab}`} className="chip border-line bg-card font-semibold text-ink no-underline hover:bg-bg">
+                {meta.apiName} 자세히 배우기 →
+              </Link>
+            </div>
+          </div>
         </div>
       </header>
 

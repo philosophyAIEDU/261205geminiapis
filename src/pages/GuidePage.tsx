@@ -116,7 +116,14 @@ const SECTIONS: GuideSection[] = [
     text: `${ORDER.map((l) => `${LABS[l].apiName} ${LABS[l].koName} ${LABS[l].explainer.oneLiner} ${LABS[l].explainer.analogy}`).join(' ')}`,
     body: (
       <div className="space-y-3">
-        <p>각 API를 열면 비유, 넣는 것과 나오는 것, 할 수 있는 것과 없는 것, 이 사이트에서 실제로 일어나는 일, 꼭 알아야 할 용어를 차례로 설명합니다.</p>
+        <p>각 API를 열면 비유, 숫자로 보는 핵심, 넣는 것과 나오는 것, 수업 한 장면, 실제로 오가는 내용, 할 수 있는 것과 없는 것, 흔한 오해, 자주 묻는 질문, 용어를 차례로 설명합니다.</p>
+        <p className="rounded-lg border border-live/30 bg-live-soft px-4 py-3">
+          API라는 말 자체가 낯설다면{' '}
+          <Link to="/learn" className="font-semibold text-live-ink underline">
+            API 쉽게 배우기
+          </Link>
+          에서 식당 비유와 핵심 낱말 6가지부터 읽어 보세요.
+        </p>
         {ORDER.map((l) => (
           <Accordion key={l} title={`${LABS[l].apiName} · ${LABS[l].koName}`}>
             <ApiExplainer lab={l} headingLevel={3} />
