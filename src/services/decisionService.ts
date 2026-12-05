@@ -9,7 +9,7 @@
 import { MODEL_IDS, REST_BASE } from '../config/models';
 import { DecisionResponseSchema, type ApiQuestion, type DecisionRequestBody, type DecisionResponse, type InputBlock } from '../types/decisionApi';
 import type { DecisionQuestion } from '../types/decision';
-import { ApiError, apiErrorFromResponse, friendly, kindFromHttp } from '../utils/errorMapper';
+import { ApiError, apiErrorFromResponse, friendly, kindFromHttp, sanitizeCloseReason } from '../utils/errorMapper';
 import { postApi } from './authService';
 
 export type CallMode = 'proxy' | 'direct';
@@ -81,9 +81,10 @@ export async function runDecision(apiKey: string, body: DecisionRequestBody, opt
   if (!res.ok) {
     const g = (data as { error?: { status?: string; message?: string; details?: Array<{ reason?: string }> } } | null)?.error;
     const code = g?.details?.find((d) => d.reason)?.reason ?? g?.status ?? `HTTP_${res.status}`;
-    const kind = kindFromHttp(res.status, code);
+    const kind = kindFromHttp(res.status, code, g?.message);
     if (kind === 'UNKNOWN') throw apiErrorFromResponse(res.status, null);
-    throw new ApiError(friendly(kind, `${res.status} ${code}`), res.status);
+    const m = sanitizeCloseReason(g?.message);
+    throw new ApiError(friendly(kind, `${res.status} ${code}`, m ? `Google 메시지: "${m}"` : undefined), res.status);
   }
   return parseResponse(data, Math.round(performance.now() - started));
 }

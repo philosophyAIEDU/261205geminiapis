@@ -78,7 +78,7 @@ function LiveLab({ ctx }: { ctx: LabContext }) {
         <h2 id={`${id}-cfg`} className="text-xl">
           1. AI 선생님 설정
         </h2>
-        {busy && <Notice tone="info">대화 중에는 설정을 바꿀 수 없습니다(임시 토큰에 설정이 고정됨). 종료 후 바꿔 주세요.</Notice>}
+        {busy && <Notice tone="info">대화 중에는 설정을 바꿀 수 없습니다(설정은 대화 시작 때 한 번만 보냄). 종료 후 바꿔 주세요.</Notice>}
         <fieldset disabled={busy} className="space-y-5">
           <legend className="sr-only">AI 선생님 설정</legend>
           <div>
@@ -194,7 +194,7 @@ function LiveLab({ ctx }: { ctx: LabContext }) {
           <pre className="mt-3 whitespace-pre-wrap rounded-lg bg-bg p-3 text-sm" data-testid="instruction-preview">
             {instruction}
           </pre>
-          <p className="mt-2 text-sm text-muted">학생에게는 보이지 않고 AI만 읽는 안내문(시스템 지시문)입니다. 서버가 이 내용을 임시 토큰에 고정해, 브라우저에서 바꿀 수 없습니다.</p>
+          <p className="mt-2 text-sm text-muted">학생에게는 보이지 않고 AI만 읽는 안내문(시스템 지시문)입니다. 대화를 시작할 때 한 번만 보내며, 대화 중에는 바꿀 수 없습니다.</p>
         </details>
       </section>
 

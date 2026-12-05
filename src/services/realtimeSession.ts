@@ -2,7 +2,7 @@
  * Live API WebSocket 세션 (Gemini 4 Live / Live Translate 공통)
  * - 접속: wss://…BidiGenerateContentConstrained?access_token=<임시 토큰>
  *   (공식: 임시 토큰은 access_token 쿼리로 전달. 진짜 API 키는 절대 URL에 넣지 않음)
- * - 첫 메시지: { setup } — 토큰에 고정된 setup 과 같은 값
+ * - 첫 메시지: { setup } — 서버가 만든 setup (Translate 는 토큰에 고정된 값과 같음)
  * - 메시지 형식 출처: 공식 예제 geminilive.js, Live API reference (2026-12-05 확인)
  * 🔴 자동 재연결하지 않습니다. 콘솔에 내용을 기록하지 않습니다.
  */

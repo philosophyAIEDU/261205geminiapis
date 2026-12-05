@@ -1,7 +1,8 @@
 /**
  * Live API `setup` 메시지 생성 (순수 함수).
  * - 브라우저: WebSocket 연결 직후 이 setup 을 보냅니다.
- * - Netlify Function: 같은 setup 을 임시 토큰의 bidiGenerateContentSetup 에 고정(lock)합니다.
+ * - Netlify Function: Translate 는 같은 setup 을 임시 토큰의 bidiGenerateContentSetup 에 고정(lock)합니다.
+ *   Live 는 공식 예제처럼 고정하지 않습니다(1회용·짧은 만료 토큰).
  * 필드 이름 출처: 공식 예제 geminilive.js, Live Translate 문서 setup 예시 (2026-12-05 확인)
  */
 import { z } from 'zod';

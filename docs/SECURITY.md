@@ -9,7 +9,7 @@
 | 하드코딩·`VITE_` 환경변수 금지 | `.env*` gitignore | `policy.test.ts`, `scripts/check-secrets.mjs` |
 | 전송은 POST 본문·헤더로만 | 함수 → Google: `x-goog-api-key` 헤더 / Decision 직접 모드: 헤더 + `credentials:'omit'` | `policy.test.ts`(`?key=` 금지), E2E(WS 주소에 키 없음) |
 | 서버는 응답 후 키를 버림 | 함수 지역 변수만, 전역·캐시 없음 | 코드 검토 |
-| 실시간 API는 임시 토큰 | Live/Translate: 1회 사용·12분 만료·새 세션 1분, 설정 고정 / Genie: 인터랙션 전용 토큰 5분 | 코드 검토, E2E(모의) |
+| 실시간 API는 임시 토큰 | Live/Translate: 1회 사용·12분 만료·새 세션 1분, Translate는 설정 고정(Live는 공식 예제처럼 고정 안 함) / Genie: 인터랙션 전용 토큰 5분 | 코드 검토, E2E(모의) |
 
 ## 2. 서버 함수(Netlify Functions)
 

@@ -55,7 +55,7 @@ const T: Record<ErrorKind, Omit<FriendlyError, 'kind' | 'devCode'>> = {
   NO_KEY: { title: 'API 키를 먼저 입력해 주세요.', help: '상단 키 입력란이나 API 연결 설정 페이지에서 키를 입력할 수 있습니다.', action: { label: 'API 연결 설정으로 이동', to: '/settings' } },
   INVALID_KEY: { title: '키가 올바르지 않습니다.', help: 'Google AI Studio에서 키를 다시 복사해 붙여 넣어 주세요. 앞뒤 공백이 없는지 확인해 주세요.', action: { label: 'API 연결 설정으로 이동', to: '/settings' } },
   PERMISSION: { title: '이 키로는 해당 모델을 사용할 수 없습니다.', help: 'Google AI Studio에서 키의 프로젝트와 사용 권한(API 제한 설정)을 확인해 주세요.' },
-  BILLING: { title: '이 기능은 결제가 설정된 유료 티어 키가 필요합니다.', help: 'Genie 4는 무료 티어가 없습니다. Google AI Studio에서 결제 계정을 연결한 프로젝트의 키를 사용해 주세요.' },
+  BILLING: { title: '결제 설정이나 선불 크레딧을 확인해 주세요.', help: 'Google AI Studio(ai.studio/projects)에서 이 키의 프로젝트 결제 설정과 선불 크레딧 잔액을 확인해 주세요. 크레딧이 모두 소진되면 충전하기 전까지 요청이 거절됩니다. Genie 4는 무료 티어가 없습니다.' },
   QUOTA: { title: '사용량 한도를 초과했습니다.', help: '잠시 후 다시 시도하거나 Google AI Studio에서 사용량 한도를 확인해 주세요. 이 사이트는 자동으로 다시 요청하지 않습니다.' },
   MEDIA_DENIED: { title: '마이크·카메라 권한이 거부되었습니다.', help: '브라우저 주소창 왼쪽 자물쇠(또는 설정) 아이콘에서 마이크·카메라 권한을 "허용"으로 바꾼 뒤 다시 시도해 주세요.' },
   MEDIA_NOT_FOUND: { title: '마이크나 카메라를 찾지 못했습니다.', help: '장치가 연결되어 있는지, 다른 프로그램이 사용 중이지 않은지 확인해 주세요.' },
@@ -79,8 +79,10 @@ export function friendly(kind: ErrorKind, devCode?: string, detail?: string): Fr
 }
 
 /** Google/Function 의 HTTP 상태 + 오류 코드 → 오류 종류 */
-export function kindFromHttp(status: number, code?: string | null): ErrorKind {
+export function kindFromHttp(status: number, code?: string | null, message?: string | null): ErrorKind {
   const c = (code ?? '').toUpperCase();
+  // 선불 크레딧 소진·결제 문제는 상태 코드와 상관없이 결제 안내로
+  if (status === 402 || /PREPAY|CREDITS? (ARE |IS )?DEPLETED|BILLING/.test((message ?? '').toUpperCase())) return 'BILLING';
   if (c.includes('API_KEY_INVALID') || c.includes('INVALID_KEY')) return 'INVALID_KEY';
   if (c.includes('BILLING') || c.includes('FAILED_PRECONDITION')) return 'BILLING';
   if (c.includes('SAFETY') || c.includes('PROHIBITED') || c.includes('BLOCKLIST') || c.includes('CONTENT_BLOCKED')) return 'SAFETY';
@@ -133,6 +135,29 @@ export function describeCloseCode(code: number): string {
   return `종료 코드 ${code}`;
 }
 
+/** Google 이 보낸 종료 이유 정리: 토큰·키 모양 문자열 제거, 200자 제한 */
+export function sanitizeCloseReason(reason: string | undefined | null): string {
+  return (reason ?? '')
+    .replace(/auth_tokens\/[\w-]+/g, '[토큰]')
+    .replace(/AIza[\w-]{10,}/g, '[키]')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 200);
+}
+
+/** WebSocket 종료 코드 + Google 종료 이유 → 안내 오류 (1011 은 할당량·결제 문제일 때도 쓰임) */
+export function friendlyFromClose(code: number, reason?: string | null): FriendlyError {
+  const r = sanitizeCloseReason(reason);
+  const u = r.toUpperCase();
+  let kind: ErrorKind = 'WS_CLOSED';
+  if (/QUOTA|EXCEEDED|RESOURCE_EXHAUSTED|RATE LIMIT/.test(u)) kind = 'QUOTA';
+  else if (/BILLING|PAID TIER|PREPAY|CREDIT/.test(u)) kind = 'BILLING';
+  else if (/PERMISSION|NOT FOUND|NOT SUPPORTED|UNSUPPORTED|NOT ENABLED|DENIED/.test(u)) kind = 'PERMISSION';
+  else if (/SAFETY|BLOCKED|PROHIBITED/.test(u)) kind = 'SAFETY';
+  const detail = r ? `${describeCloseCode(code)} — Google 메시지: "${r}"` : `${describeCloseCode(code)} — Google이 이유를 보내지 않았습니다`;
+  return friendly(kind, `WS_${code}`, detail);
+}
+
 /** Function 응답 오류 형태 */
 export interface ApiErrorBody {
   error?: { code?: string; status?: number; message?: string };
@@ -151,8 +176,8 @@ export class ApiError extends Error {
 
 export function apiErrorFromResponse(status: number, body: ApiErrorBody | null): ApiError {
   const code = body?.error?.code ?? `HTTP_${status}`;
-  const kind = kindFromHttp(status, code);
   const msg = body?.error?.message;
+  const kind = kindFromHttp(status, code, msg);
   const detail = msg && msg.includes(':') ? msg.split(':').slice(1).join(':').trim() : undefined;
   return new ApiError(friendly(kind, `${status} ${code}`, detail), status);
 }

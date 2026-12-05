@@ -16,7 +16,7 @@ import { GENIE_SCENARIOS, promptWarnings } from '../../data/genieScenarios';
 import { GENIE_MEDIA } from '../../config/audio';
 import { CAPABILITIES } from '../../config/capabilities';
 import { estimateRealtimeCostUsd, formatUsd } from '../../config/pricing';
-import { ApiError, friendly, type FriendlyError } from '../../utils/errorMapper';
+import { ApiError, friendly, sanitizeCloseReason, type FriendlyError } from '../../utils/errorMapper';
 
 type Status = 'idle' | 'token' | 'connecting' | 'generating' | 'live' | 'ending' | 'ended' | 'error';
 const STATUS_TEXT: Record<Status, string> = {
@@ -196,7 +196,8 @@ function GenieLab({ ctx }: { ctx: LabContext }) {
       },
       onError: (message: string, code?: string) => {
         const kind = /safety|block|prohibit/i.test(`${code} ${message}`) ? 'SAFETY' : 'WS_CLOSED';
-        setError(friendly(kind, code ?? 'GENIE_STREAM'));
+        const m = sanitizeCloseReason(message);
+        setError(friendly(kind, code ?? 'GENIE_STREAM', m ? `Google 메시지: "${m}"` : undefined));
       },
       onEnded: () => {
         stopTimer();
@@ -208,22 +209,30 @@ function GenieLab({ ctx }: { ctx: LabContext }) {
     const canvas = canvasRef.current;
     if (!video || !canvas) return;
     let session = new GenieSession(handlers);
+    /** SDK 오류에서 원인 한 줄(HTTP 상태·메시지)만 추려 화면에 보여 줌 — 토큰·키 모양 문자열은 지움 */
+    const why = (e: unknown) => {
+      const x = e as { httpStatus?: number; serverCode?: string; message?: string };
+      const parts = [x?.httpStatus ? `HTTP ${x.httpStatus}` : '', x?.serverCode ?? '', sanitizeCloseReason(x?.message)].filter(Boolean);
+      return parts.length ? `원인: ${parts.join(' · ')}` : undefined;
+    };
+    let firstWhy: string | undefined;
     try {
       await session.connect(tok.token, tok.interactionId, transportPref, video, canvas);
-    } catch {
+    } catch (e1) {
+      firstWhy = why(e1);
       if (transportPref === 'webrtc') {
         // 공식 지원되는 두 번째 전송 방식으로 1회만 전환
         setNotice('WebRTC 연결에 실패해 WebSocket 방식으로 다시 연결했습니다(영상이 조금 덜 부드러울 수 있습니다).');
         session = new GenieSession(handlers);
         try {
           await session.connect(tok.token, tok.interactionId, 'websocket', video, canvas);
-        } catch {
-          setError(friendly('WS_CLOSED', 'GENIE_CONNECT'));
+        } catch (e2) {
+          setError(friendly('WS_CLOSED', 'GENIE_CONNECT', [firstWhy && `WebRTC ${firstWhy}`, why(e2) && `WebSocket ${why(e2)}`].filter(Boolean).join(' / ') || undefined));
           setStatus('error');
           return;
         }
       } else {
-        setError(friendly('WS_CLOSED', 'GENIE_CONNECT'));
+        setError(friendly('WS_CLOSED', 'GENIE_CONNECT', firstWhy));
         setStatus('error');
         return;
       }

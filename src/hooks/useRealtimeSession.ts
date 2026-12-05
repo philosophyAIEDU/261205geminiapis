@@ -11,7 +11,7 @@ import { requestLiveToken } from '../services/authService';
 import { RealtimeSession, type Transcript } from '../services/realtimeSession';
 import { FrameSender, MicCapture, PcmPlayer } from '../services/audioIO';
 import { LIVE_VIDEO } from '../config/audio';
-import { ApiError, describeCloseCode, friendly, kindFromMediaError, type FriendlyError } from '../utils/errorMapper';
+import { ApiError, friendly, friendlyFromClose, kindFromMediaError, type FriendlyError } from '../utils/errorMapper';
 import { useSettings } from '../contexts/SettingsContext';
 import { useApiKey } from '../contexts/ApiKeyContext';
 
@@ -215,7 +215,7 @@ export function useRealtimeSession(lab: 'live' | 'translate') {
             sessionRef.current = null;
             releaseMedia();
             setTranscripts((l) => closeAll(l));
-            setError(friendly('WS_CLOSED', `WS_${code}`, describeCloseCode(code)));
+            setError(friendlyFromClose(code, reason));
             setStatus('ended');
           }
         },

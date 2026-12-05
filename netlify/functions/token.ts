@@ -52,8 +52,9 @@ export default handler('token', async (req) => {
       uses: 1,
       expireTime,
       newSessionExpireTime: new Date(now + NEW_SESSION_TTL_MS).toISOString(),
-      // 설정 고정: 브라우저가 다른 모델·지시문으로 바꿔도 서버가 무시
-      bidiGenerateContentSetup: setup,
+      // Translate: 공식 번역 문서대로 setup 전체를 토큰에 고정(브라우저가 바꿔도 서버가 무시).
+      // Live: 공식 예제(gemini-live-ephemeral-tokens-websocket)대로 고정하지 않고, 브라우저가 첫 setup 메시지로 보냄.
+      ...(body.lab === 'translate' ? { bidiGenerateContentSetup: setup } : {}),
     },
   });
   if (!r.ok || !r.data?.name) throw upstreamError(r, body.apiKey);

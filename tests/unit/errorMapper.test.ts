@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { apiErrorFromResponse, describeCloseCode, kindFromHttp, kindFromMediaError, modelStatusFromCheck } from '../../src/utils/errorMapper';
+import { apiErrorFromResponse, describeCloseCode, friendlyFromClose, kindFromHttp, kindFromMediaError, modelStatusFromCheck, sanitizeCloseReason } from '../../src/utils/errorMapper';
 
 describe('errorMapper', () => {
   it('HTTP 상태·코드 → 오류 종류', () => {
@@ -35,5 +35,35 @@ describe('errorMapper', () => {
     expect(e.friendlyError.title).toMatch(/한도/);
     expect(e.friendlyError.help).toContain('자동으로 다시 요청하지 않습니다');
     expect(e.status).toBe(429);
+  });
+});
+
+describe('friendlyFromClose', () => {
+  it('1011 + 할당량 메시지는 사용량 한도로 안내하고 Google 메시지를 보여 준다', () => {
+    const e = friendlyFromClose(1011, 'You exceeded your current quota, please check your plan and billing details.');
+    expect(e.kind).toBe('QUOTA');
+    expect(e.help).toContain('exceeded your current quota');
+    expect(e.devCode).toBe('WS_1011');
+  });
+  it('이유가 없으면 그렇다고 알려 준다', () => {
+    expect(friendlyFromClose(1011, '').help).toContain('이유를 보내지 않았습니다');
+  });
+  it('토큰·키 모양 문자열은 지운다', () => {
+    const r = sanitizeCloseReason('bad auth_tokens/abc123 and AIzaSyABCDEFGHIJKLMNOP');
+    expect(r).not.toContain('abc123');
+    expect(r).not.toContain('AIza');
+  });
+});
+
+describe('선불 크레딧 소진', () => {
+  const msg = 'Google API가 요청을 거절했습니다: Your prepayment credits are depleted. Please go to AI Studio to manage your project and billing.';
+  it('HTTP 오류 메시지로 결제 안내를 고른다', () => {
+    expect(kindFromHttp(429, 'UPSTREAM_RESOURCE_EXHAUSTED', msg)).toBe('BILLING');
+    expect(kindFromHttp(400, 'UPSTREAM_X', msg)).toBe('BILLING');
+    expect(kindFromHttp(402, null)).toBe('BILLING');
+    expect(apiErrorFromResponse(400, { error: { code: 'UPSTREAM_X', message: msg } }).friendlyError.kind).toBe('BILLING');
+  });
+  it('실시간 연결 종료 이유로도 결제 안내를 고른다', () => {
+    expect(friendlyFromClose(1011, 'Your prepayment credits are depleted.').kind).toBe('BILLING');
   });
 });
